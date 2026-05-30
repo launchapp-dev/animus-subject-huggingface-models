@@ -1,0 +1,80 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-huggingface-models"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Hugging Face models subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-huggingface-models"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "huggingface.model/list",
+  "huggingface.model/get",
+  "huggingface.model/schema",
+  "health/check",
+]
+subject_kinds = ["huggingface.model"]
+
+[[env]]
+key = "HUGGINGFACE_SEARCH"
+description = "Optional model search query sent to the Hub API."
+required = false
+
+[[env]]
+key = "HUGGINGFACE_AUTHOR"
+description = "Optional model author or organization filter."
+required = false
+
+[[env]]
+key = "HUGGINGFACE_FILTER"
+description = "Optional Hub tag filter such as license:apache-2.0."
+required = false
+
+[[env]]
+key = "HUGGINGFACE_PIPELINE_TAG"
+description = "Optional pipeline task filter such as text-generation."
+required = false
+
+[[env]]
+key = "HUGGINGFACE_LIBRARY"
+description = "Optional model library filter such as transformers."
+required = false
+
+[[env]]
+key = "HUGGINGFACE_SORT"
+description = "Optional sort field. Defaults to downloads."
+required = false
+
+[[env]]
+key = "HUGGINGFACE_DIRECTION"
+description = "Optional sort direction, 1 ascending or -1 descending. Defaults to -1."
+required = false
+
+[[env]]
+key = "HUGGINGFACE_API_URL"
+description = "Optional Hugging Face Hub base URL. Defaults to https://huggingface.co."
+required = false
+
+[[env]]
+key = "HUGGINGFACE_TOKEN"
+description = "Optional Hugging Face token for authenticated requests or higher rate limits."
+required = false
+sensitive = true
+
+[[env]]
+key = "HUGGINGFACE_LOCAL_QUERY"
+description = "Optional local text query applied to models after fetch."
+required = false
+
+[[env]]
+key = "HUGGINGFACE_LIMIT"
+description = "Optional maximum model count from 1 to 100. Defaults to 25."
+required = false
